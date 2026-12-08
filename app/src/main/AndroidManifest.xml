@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Micrófono para SpeechRecognizer -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Permite crear alarmas con el reloj del sistema -->
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+
+    <!-- Android 11+: visibilidad de paquetes. Necesario para ver las apps
+         instaladas (abrir apps) y el servicio de reconocimiento de voz. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+    </queries>
+
+    <!-- IMPORTANTE: no hay ningún AccessibilityService ni
+         NotificationListenerService en la Fase 1. -->
+    <application
+        android:allowBackup="false"
+        android:label="Voz Control"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
